@@ -40,7 +40,7 @@ def sign_up():
         user = User.query.filter_by(email=email).first()
         if user:
             flash('This Email Is Already Exists.', category='error')
-        elif len(name) < 3:
+        elif len(name) < 5:
             flash('Name Must Be Have 3 Character', category='error')
         elif len(email) < 7:
             flash('Email Must Be Have 7 Character', category='error')
@@ -55,7 +55,7 @@ def sign_up():
             db.session.add(new_user)
             db.session.commit()
             login_user(new_user, remember=True)
-            flash('Account Was Successfully Created', category='success')
+            flash('Your Account Was Successfully Created', category='success')
             
             return redirect(url_for('views.home'))
 
